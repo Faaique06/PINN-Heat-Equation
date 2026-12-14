@@ -23,6 +23,7 @@ $$
 =
 \alpha \frac{\partial^2 u}{\partial x^2}
 $$
+
 where:
 
 - $u(x,t)$ represents temperature.
