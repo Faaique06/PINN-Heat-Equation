@@ -19,9 +19,7 @@ The predictions are evaluated against the analytical solution to investigate acc
 The one-dimensional heat equation is:
 
 $$
-\frac{\partial u}{\partial t}
-=
-\alpha \frac{\partial^2 u}{\partial x^2}
+\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}
 $$
 
 where:
@@ -61,10 +59,7 @@ The explicit Forward-Time Central-Space (FTCS) method is implemented as a numeri
 The discretized update equation is:
 
 $$
-u_i^{n+1}
-=
-u_i^n+
-r(u_{i+1}^n-2u_i^n+u_{i-1}^n)
+u_i^{n+1} = u_i^n + r(u_{i+1}^n - 2u_i^n + u_{i-1}^n)
 $$
 
 where:
@@ -96,22 +91,13 @@ The governing PDE is incorporated into the training process through automatic di
 The physics residual is:
 
 $$
-f_\theta(x,t)=
-\frac{\partial u_\theta}{\partial t}
--
-\alpha\frac{\partial^2u_\theta}{\partial x^2}
+f_\theta(x,t) = \frac{\partial u_\theta}{\partial t} - \alpha \frac{\partial^2 u_\theta}{\partial x^2}
 $$
 
 The total loss is:
 
 $$
-\mathcal{L}
-=
-\mathcal{L}_{physics}
-+
-\mathcal{L}_{initial}
-+
-\mathcal{L}_{boundary}
+\mathcal{L} = \mathcal{L}_{physics} + \mathcal{L}_{initial} + \mathcal{L}_{boundary}
 $$
 
 The three loss components penalize violations of the governing equation, initial condition, and boundary conditions, respectively.
@@ -123,9 +109,7 @@ The hard-constraint approach incorporates the initial and boundary conditions di
 The implemented transformation is:
 
 $$
-u_\theta(x,t)
-=
-\sin(\pi x)+tx(1-x)N_\theta(x,t)
+u_\theta(x,t) = \sin(\pi x) + tx(1-x)N_\theta(x,t)
 $$
 
 where $N_\theta$ is the underlying neural network.
